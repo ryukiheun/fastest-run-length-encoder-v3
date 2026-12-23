@@ -89,7 +89,8 @@ def _encode_segment(data):
         if zero > pos:
             out += view[2 * pos:2 * zero]
         out.append(data[zero])
-        out += _count_bytes(end - zero + 1)
+        run = end - zero + 1
+        out += _COUNT[run] if run < 1000 else str(run).encode()
         pos = end + 1
         long_runs += 1
         if long_runs > 100000:
